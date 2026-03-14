@@ -4,434 +4,633 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammad Sufyan | Full Stack Developer</title>
+    <title>Muhammad Sufyan | Full Stack Developer & AI/ML Practitioner</title>
     <link rel="icon" type="image/x-icon" href="my-pic-logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
 
+        /* ── DESIGN TOKENS ── */
         :root {
-            --primary: #6366f1;
-            --accent: #22d3ee;
-            --glass-bg: rgba(15, 23, 42, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --bg-color: #020617;
+            --primary:    #6366f1;
+            --accent:     #22d3ee;
+
+            /* surfaces */
+            --glass-bg:   rgba(15, 23, 42, 0.72);
+            --glass-border: rgba(255,255,255,0.08);
+
+            /* text */
+            --tx1: #f1f5f9;
+            --tx2: #94a3b8;
+            --tx3: #64748b;
+
+            /* card deep bg */
+            --card-deep:  rgba(2,6,23,0.55);
+            --card-border: rgba(255,255,255,0.08);
+
+            /* review / footer */
+            --rev-bg:     rgba(15,23,42,0.4);
+            --footer-bg:  rgba(2,6,23,0.5);
+            --footer-border: rgba(255,255,255,0.05);
+            --online-border: #020617;
+
+            /* contact value text */
+            --val-color:  #f1f5f9;
+
+            /* quote icon bg */
+            --q-bg: #020617;
+
+            /* timeline dot muted */
+            --dot-muted: #334155;
+
+            /* orb opacity */
+            --orb-op: 0.15;
         }
 
         .light-theme {
-            --primary: #4f46e5;
-            --accent: #0ea5e9;
-            --glass-bg: rgba(255, 255, 255, 0.8);
-            --glass-border: rgba(0, 0, 0, 0.1);
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --bg-color: #f8fafc;
+            --primary:    #4338ca;
+            --accent:     #0284c7;
+
+            --glass-bg:   rgba(255,255,255,0.82);
+            --glass-border: rgba(67,56,202,0.14);
+
+            --tx1: #1e1b4b;
+            --tx2: #3730a3;
+            --tx3: #6366f1;
+
+            --card-deep:  rgba(238,242,255,0.88);
+            --card-border: rgba(67,56,202,0.14);
+
+            --rev-bg:     rgba(238,242,255,0.88);
+            --footer-bg:  rgba(224,231,255,0.75);
+            --footer-border: rgba(67,56,202,0.1);
+            --online-border: #eef2ff;
+
+            --val-color:  #1e1b4b;
+
+            --q-bg: #eef2ff;
+
+            --dot-muted: #a5b4fc;
+
+            --orb-op: 0.22;
         }
 
+        /* ── BASE ── */
         body {
             font-family: 'Outfit', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: var(--bg-color, #020617);
+            color: var(--tx1);
+            transition: background-color 0.5s, color 0.5s;
             scroll-behavior: smooth;
         }
+        /* bg-color shim for Tailwind compat */
+        body { background-color: #020617; }
+        body.light-theme { background-color: #eef2ff; }
 
-        .outliner {
-            border-color: #22d3ee4f !important;
-            box-shadow: 0 25px 50px -12px rgba(36, 69, 71, 0.687);
-        }
+        a { text-decoration: none; }
 
-        /* Animated Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--bg-color);
-        }
-
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb {
             background: linear-gradient(to bottom, var(--primary), var(--accent));
             border-radius: 10px;
         }
 
-        /* 3D Glassmorphism Cards */
+        /* ── GLASS CARD ── */
         .glass-card {
             background: var(--glass-bg);
-            backdrop-filter: blur(16px) saturate(180%);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
             border: 1px solid var(--glass-border);
             border-radius: 20px;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            transform-style: preserve-3d;
+            transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
         }
-
         .glass-card:hover {
-            /* transform: translateY(-12px) scale(1); */
-            transform: translateY(-2px);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 24px 50px -12px rgba(0,0,0,0.4);
             border-color: var(--primary);
         }
 
-        /* Background Animated Orbs */
-        .orb {
-            position: fixed;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            filter: blur(100px);
-            z-index: -1;
-            opacity: 0.15;
-            animation: float 20s infinite alternate;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translate(0, 0);
-            }
-
-            100% {
-                transform: translate(100px, 100px);
-            }
-        }
-
+        /* ── TEXT GRADIENT ── */
         .text-gradient {
             background: linear-gradient(135deg, var(--primary), var(--accent));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
+
+        /* ── ORBS ── */
+        .orb {
+            position: fixed;
+            width: 560px; height: 560px;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: var(--orb-op);
+            animation: orb-drift 22s infinite alternate ease-in-out;
+        }
+        @keyframes orb-drift {
+            0%   { transform: translate(0,0) scale(1); }
+            30%  { transform: translate(60px,-50px) scale(1.04); }
+            65%  { transform: translate(-35px,60px) scale(0.97); }
+            100% { transform: translate(80px,30px) scale(1.02); }
+        }
+
+        /* ── THEME-AWARE UTILITY CLASSES ── */
+        /* These override Tailwind's hardcoded colors in light mode */
+        .light-theme .tx1 { color: var(--tx1) !important; }
+        .light-theme .tx2 { color: var(--tx2) !important; }
+        .light-theme .tx3 { color: var(--tx3) !important; }
+
+        /* headings that use text-white in dark, need dark in light */
+        .light-theme .themed-heading { color: var(--tx1) !important; }
+
+        /* card deep backgrounds */
+        .light-theme .card-deep  { background: var(--card-deep) !important; border-color: var(--card-border) !important; }
+
+        /* review card */
+        .light-theme .rev-card   { background: var(--rev-bg) !important; border-color: var(--card-border) !important; }
+
+        /* quote icon bg */
+        .light-theme .q-icon-bg  { background: var(--q-bg) !important; border-color: var(--card-border) !important; }
+
+        /* review text */
+        .light-theme .rev-text   { color: var(--tx2) !important; }
+        .light-theme .rev-name   { color: var(--tx1) !important; }
+
+        /* contact card value */
+        .light-theme .contact-val { color: var(--val-color) !important; }
+
+        /* contact card action links */
+        .light-theme .contact-act { color: var(--primary) !important; }
+        .light-theme .contact-act:hover { color: var(--accent) !important; }
+
+        /* timeline desc */
+        .light-theme .tl-desc  { color: var(--tx2) !important; }
+
+        /* timeline dot muted */
+        .light-theme .dot-muted { background: var(--dot-muted) !important; }
+
+        /* footer */
+        .light-theme footer { background: var(--footer-bg) !important; border-color: var(--footer-border) !important; }
+        .light-theme .ft-name { color: var(--tx1) !important; }
+        .light-theme .ft-role { color: var(--tx3) !important; }
+        .light-theme .ft-copy { color: var(--tx3) !important; }
+        .light-theme .ft-icon { color: var(--tx3) !important; }
+        .light-theme .ft-icon:hover { color: var(--primary) !important; }
+        .light-theme .ft-border { border-color: var(--footer-border) !important; }
+        .light-theme .ft-line  { opacity: 0.4; }
+
+        /* hero sub text */
+        .light-theme .hero-sub  { color: var(--tx2) !important; }
+        .light-theme .hero-stack { color: var(--tx3) !important; }
+
+        /* section sub-headings */
+        .light-theme .sec-sub { color: var(--tx3) !important; }
+
+        /* cert card inner */
+        .light-theme .cert-inner { background: var(--card-deep) !important; border-color: var(--card-border) !important; }
+        .light-theme .cert-title { color: var(--tx1) !important; }
+        .light-theme .cert-foot  { color: var(--tx3) !important; border-color: var(--card-border) !important; }
+
+        /* tag pills */
+        .light-theme .tag-pill  { background: rgba(67,56,202,0.08) !important; border-color: rgba(67,56,202,0.2) !important; color: var(--tx2) !important; }
+
+        /* project desc */
+        .light-theme .proj-desc { color: var(--tx2) !important; }
+
+        /* education card */
+        .light-theme .edu-card  { color: var(--tx1) !important; }
+        .light-theme .edu-card p { color: var(--tx2) !important; }
+
+        /* available badge */
+        .light-theme .avail-text { color: var(--tx2) !important; }
+
+        /* FYP badge */
+        .fyp-badge {
+            background: linear-gradient(135deg,rgba(99,102,241,0.18),rgba(34,211,238,0.18));
+            border: 1px solid rgba(99,102,241,0.35);
+            color: var(--primary);
+        }
+        .light-theme .fyp-badge { color: var(--primary) !important; }
+
+        /* FYP wip button */
+        .light-theme .wip-btn { border-color: rgba(67,56,202,0.4) !important; color: var(--primary) !important; }
+
+        /* online dot border */
+        .online-dot { border-color: var(--online-border) !important; }
+
+        /* ── PULSE DOT ── */
+        @keyframes pulse-dot {
+            0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(34,197,94,0.4); }
+            50%      { opacity:0.8; box-shadow:0 0 0 6px rgba(34,197,94,0); }
+        }
+        .pulse-dot { animation: pulse-dot 2s infinite; }
+
+        /* ── SCROLL REVEAL ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.from-left  { transform: translateX(-28px); }
+        .reveal.from-right { transform: translateX(28px); }
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+
+        /* ── TYPING CURSOR ── */
+        .t-cursor {
+            display: inline-block; width: 2px; height: 1em;
+            background: var(--accent);
+            margin-left: 2px; vertical-align: middle;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
+        /* ── MOBILE MENU ── */
+        #mobile-menu { display: none; }
+        #mobile-menu.open { display: flex; }
+        .light-theme #mobile-menu a { color: var(--tx2) !important; }
+
+        /* ── SCROLL BTN ── */
+        #scrollTop {
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.4s, transform 0.3s;
+        }
+        #scrollTop.show { opacity: 1; pointer-events: all; }
+        #scrollTop:hover { transform: scale(1.1) translateY(-2px); }
+
+        /* ── NAV LINKS UNDERLINE ── */
+        .nav-link {
+            position: relative;
+            transition: color 0.2s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; border-radius: 2px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .light-theme .nav-link { color: var(--tx2) !important; }
+        .light-theme .nav-link:hover { color: var(--primary) !important; }
     </style>
 </head>
 
 <body>
-
+    <!-- Orbs -->
     <div class="orb bg-indigo-600 top-[-10%] left-[-10%]"></div>
-    <div class="orb bg-cyan-500 bottom-[-10%] right-[-10%]" style="animation-delay: -5s;"></div>
+    <div class="orb bg-cyan-500 bottom-[-10%] right-[-10%]" style="animation-delay:-8s"></div>
+    <div class="orb bg-purple-600 top-[40%] left-[50%] !w-[350px] !h-[350px] !opacity-[0.06]" style="animation-delay:-14s"></div>
 
+    <!-- ── NAV ── -->
     <nav class="fixed w-full z-50 top-6 px-4">
-        <div class="max-w-5xl mx-auto glass-card px-6 py-3 flex outliner justify-between items-center border-white/10">
+        <div class="max-w-5xl mx-auto glass-card px-6 py-3 flex justify-between items-center"
+             style="border-color:rgba(34,211,238,0.3); box-shadow:0 25px 50px -12px rgba(36,69,71,0.4)">
+
             <div class="flex items-center gap-3">
                 <div class="relative group">
-                    <div
-                        class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full blur opacity-40 group-hover:opacity-100 transition duration-500">
-                    </div>
-                    <img src="my-pic-logo.png"
-                        class="relative w-10 h-10 rounded-full object-cover border-2 border-white/10" alt="MS Logo">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full blur opacity-40 group-hover:opacity-100 transition duration-500"></div>
+                    <img src="my-pic-logo.png" class="relative w-10 h-10 rounded-full object-cover border-2 border-white/10" alt="MS">
                 </div>
+                <a href="#"><span class="text-2xl font-bold text-gradient tracking-tight">M. Sufyan</span></a>
+            </div>
 
-                <a href="#">
-                    <span class="text-2xl font-bold text-gradient tracking-tight">
-                        M. Sufyan
-                    </span>
-                </a>
-            </div>
+            <!-- Desktop links -->
             <div class="hidden md:flex gap-8 text-sm font-semibold">
-                <a href="#" class="hover:text-indigo-400 transition">About</a>
-                <a href="#experience" class="hover:text-indigo-400 transition">Experience</a>
-                <a href="#projects" class="hover:text-indigo-400 transition">Projects</a>
-                <a href="#contact" class="hover:text-indigo-400 transition">Contact</a>
+                <a href="#"           class="nav-link hover:text-indigo-400 transition" style="color:var(--tx2)">About</a>
+                <a href="#experience" class="nav-link hover:text-indigo-400 transition" style="color:var(--tx2)">Experience</a>
+                <a href="#projects"   class="nav-link hover:text-indigo-400 transition" style="color:var(--tx2)">Projects</a>
+                <a href="#contact"    class="nav-link hover:text-indigo-400 transition" style="color:var(--tx2)">Contact</a>
             </div>
-            <div class="flex items-center gap-4">
-                <button onclick="toggleTheme()"
-                    class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition">
-                    <i id="theme-icon" class="fas fa-moon"></i>
+
+            <div class="flex items-center gap-3">
+<button onclick="toggleTheme()"
+    class="w-10 h-10 flex items-center justify-center rounded-full border transition"
+    style="border-color:var(--glass-border); color:var(--tx1)"
+    onmouseover="this.style.borderColor='var(--primary)'"
+    onmouseout="this.style.borderColor='var(--glass-border)'"
+    aria-label="Toggle theme">
+
+    <i id="theme-icon" class="fas fa-moon"></i>
+
+</button>
+
+                <a href="#contact" class="bg-gradient-to-r from-indigo-600 to-cyan-500 text-white px-5 py-2 rounded-xl text-sm font-bold uppercase tracking-wide hover:opacity-90 transition shadow-lg shadow-indigo-600/20">Hire Me</a>
+                <button onclick="toggleMobileMenu()"
+                    class="md:hidden w-10 h-10 flex items-center justify-center rounded-full border transition"
+                    style="border-color:var(--glass-border);color:var(--tx1)"
+                    aria-label="Menu">
+                    <i class="fas fa-bars"></i>
                 </button>
-                <a href="#contact"
-                    class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-indigo-500 transition shadow-lg shadow-indigo-600/20">Hire
-                    Me</a>
             </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden flex-col gap-1 max-w-5xl mx-auto mt-2 glass-card px-6 py-4"
+             style="border-color:rgba(34,211,238,0.3)">
+            <a href="#"           onclick="closeMob()" class="block py-2.5 text-sm font-semibold border-b hover:text-indigo-400 transition" style="color:var(--tx2);border-color:var(--glass-border)">About</a>
+            <a href="#experience" onclick="closeMob()" class="block py-2.5 text-sm font-semibold border-b hover:text-indigo-400 transition" style="color:var(--tx2);border-color:var(--glass-border)">Experience</a>
+            <a href="#projects"   onclick="closeMob()" class="block py-2.5 text-sm font-semibold border-b hover:text-indigo-400 transition" style="color:var(--tx2);border-color:var(--glass-border)">Projects</a>
+            <a href="#contact"    onclick="closeMob()" class="block py-2.5 text-sm font-semibold hover:text-indigo-400 transition" style="color:var(--tx2)">Contact</a>
         </div>
     </nav>
 
-    <section id="#" class="min-h-screen pt-32 flex flex-col items-center justify-center text-center px-6">
-        <div class="glass-card px-4 py-1 mb-6 inline-block">
-            <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">🟣 Available for Projects !</span>
+    <!-- ── HERO ── -->
+    <section class="min-h-screen pt-32 flex flex-col items-center justify-center text-center px-6">
+
+        <div class="glass-card px-5 py-2 mb-8 inline-flex items-center gap-2 reveal">
+            <span class="pulse-dot inline-block w-2.5 h-2.5 bg-green-400 rounded-full"></span>
+            <span class="text-sm font-bold uppercase tracking-widest avail-text" style="color:var(--tx2)">Available for Opportunities</span>
         </div>
-        <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tight">Muhammad <span
-                class="text-gradient">Sufyan</span></h1>
-        <p class="max-w-2xl text-lg text-slate-400 mb-10 leading-relaxed">
-            BS Computer Science Student & Full Stack Developer. <br>
-            Skilled in PHP, Laravel & Python with a deep passion
-            for Artificial Intelligence and Machine Learning.
+
+        <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tight reveal delay-1" style="color:var(--tx1)">
+            Muhammad <span class="text-gradient">Sufyan</span>
+        </h1>
+
+        <p class="max-w-2xl text-lg mb-3 leading-relaxed hero-sub reveal delay-2" style="color:var(--tx2)">
+            <span id="typed-text"></span><span class="t-cursor"></span>
         </p>
-        <div class="flex gap-4">
-            <a href="#projects"
-                class="bg-white text-black px-8 py-3 rounded-2xl font-bold hover:scale-105 transition">View Projects</a>
-            <a href="https://www.linkedin.com/in/muhammadsufyan-fullstackwebdeveloper" target="_blank"
-                class="glass-card px-8 py-3 font-bold flex items-center gap-2 hover:bg-white/5">
+
+        <p class="max-w-xl text-base mb-10 hero-stack reveal delay-3" style="color:var(--tx3)">
+            PHP · Laravel · React.js · Node.js · Python · YOLOv8
+        </p>
+
+        <div class="flex gap-4 flex-wrap justify-center reveal delay-4">
+            <a href="#projects" class="px-8 py-3.5 rounded-2xl font-bold text-base hover:scale-105 transition"
+               style="background:var(--tx1); color: #6366f1;">View Projects</a>
+            <a href="https://www.linkedin.com/in/muhammad-sufyan" target="_blank"
+               class="glass-card px-8 py-3.5 font-bold text-base flex items-center gap-2 hover:border-indigo-400 transition"
+               style="color:var(--tx1)">
                 <i class="fab fa-linkedin"></i> LinkedIn
             </a>
         </div>
     </section>
 
+    <!-- ── EXPERIENCE + EDUCATION ── -->
     <section id="experience" class="py-24 px-6 max-w-6xl mx-auto">
         <div class="grid md:grid-cols-2 gap-12">
-            <div>
-                <h2 class="text-3xl font-bold mb-10 flex items-center gap-4">
-                    <i class="fas fa-briefcase text-indigo-500"></i> Work Experience
+
+            <!-- Work -->
+            <div class="reveal from-left">
+                <h2 class="text-3xl font-bold mb-10 flex items-center gap-4" style="color:var(--tx1)">
+                    <i class="fas fa-briefcase" style="color:var(--primary)"></i> Work Experience
                 </h2>
-                <div class="space-y-8 border-l-2 border-slate-800 pl-8">
+                <div class="space-y-8 border-l-2 pl-8" style="border-color:var(--glass-border)">
+
                     <div class="relative">
-                        <div
-                            class="absolute -left-[41px] w-4 h-4 rounded-full bg-indigo-500 shadow-lg shadow-indigo-500/50">
-                        </div>
-                        <h3 class="text-xl font-bold">Full Stack Developer</h3>
-                        <p class="text-indigo-400 text-sm mb-2">Freelancing | March 2023 - Present</p>
-                        <p class="text-sm opacity-70">Building responsive, efficient, and user-focused web
-                            applications.</p>
+                        <div class="absolute -left-[41px] w-4 h-4 rounded-full shadow-lg"
+                             style="background:var(--primary);box-shadow:0 0 12px rgba(99,102,241,0.5)"></div>
+                        <h3 class="text-xl font-bold mb-1" style="color:var(--tx1)">Full Stack Developer</h3>
+                        <p class="text-sm font-semibold mb-2" style="color:var(--primary)">Freelancing · March 2023 – Present</p>
+                        <p class="text-base leading-relaxed tl-desc" style="color:var(--tx2)">Delivered production web applications for local and international clients including a UK-based vehicle service platform.</p>
                     </div>
+
                     <div class="relative">
-                        <div class="absolute -left-[41px] w-4 h-4 rounded-full bg-slate-700"></div>
-                        <h3 class="text-xl font-bold">Full Stack Web Developer Internship</h3>
-                        <p class="text-indigo-400 text-sm mb-2">Tech Empire Pvt. Ltd. | Dec 2022 - Feb 2023</p>
-                        <p class="text-sm opacity-70">Handled PHP Backend, Laravel, and API Response Handling with
-                            AJAX.</p>
+                        <div class="dot-muted absolute -left-[41px] w-4 h-4 rounded-full" style="background:var(--dot-muted)"></div>
+                        <h3 class="text-xl font-bold mb-1" style="color:var(--tx1)">PHP Backend Developer</h3>
+                        <p class="text-sm font-semibold mb-2" style="color:var(--primary)">Tech Empire Pvt. Ltd. · Nov 2022 – Feb 2023</p>
+                        <p class="text-base leading-relaxed tl-desc" style="color:var(--tx2)">Developed and maintained server-side features using PHP, Laravel, and MySQL. Built AJAX-driven interfaces for dynamic web applications.</p>
                     </div>
+
                     <div class="relative">
-                        <div class="absolute -left-[41px] w-4 h-4 rounded-full bg-slate-700"></div>
-                        <h3 class="text-xl font-bold">Website Designer (UI/UX) - Internship </h3>
-                        <p class="text-indigo-400 text-sm mb-2">Fasih Agency (Startup) | Apr 2022 - Nov 2023</p>
-                        <p class="text-sm opacity-70">Handled PHP Backend, Laravel, and API Response Handling with
-                            AJAX.</p>
+                        <div class="dot-muted absolute -left-[41px] w-4 h-4 rounded-full" style="background:var(--dot-muted)"></div>
+                        <h3 class="text-xl font-bold mb-1" style="color:var(--tx1)">Web Development Intern</h3>
+                        <p class="text-sm font-semibold mb-2" style="color:var(--primary)">Fasih Agency · May 2023 – Aug 2023</p>
+                        <p class="text-base leading-relaxed tl-desc" style="color:var(--tx2)">Built responsive front-end interfaces and PHP/MySQL backends for small business clients, delivering features from design brief to deployed code.</p>
                     </div>
                 </div>
             </div>
-            <div>
-                <h2 class="text-3xl font-bold mb-10 flex items-center gap-4">
-                    <i class="fas fa-graduation-cap text-cyan-500"></i> Education
+
+            <!-- Education -->
+            <div class="reveal from-right">
+                <h2 class="text-3xl font-bold mb-10 flex items-center gap-4" style="color:var(--tx1)">
+                    <i class="fas fa-graduation-cap" style="color:var(--accent)"></i> Education
                 </h2>
-                <div class="grid gap-6">
-                    <div class="glass-card p-6 border-l-4 border-indigo-500">
-                        <h4 class="font-bold">Bachelor's Degree, Computer Science</h4>
-                        <p class="text-sm text-slate-400">Sindh Madressatul Islam University (2023 - 2027)</p>
+                <div class="grid gap-5">
+                    <div class="glass-card p-6 border-l-4 border-indigo-500 edu-card">
+                        <h4 class="font-bold text-base mb-1" style="color:var(--tx1)">Bachelor's in Computer Science</h4>
+                        <p class="text-sm" style="color:var(--tx2)">Sindh Madressatul Islam University · 2023 – 2027</p>
                     </div>
-                    <div class="glass-card p-6 border-l-4 border-cyan-500">
-                        <h4 class="font-bold">Big Data Analytical Techniques</h4>
-                        <p class="text-sm text-slate-400">IBA Karachi (Sep 2025 - Dec 2025)</p>
+                    <div class="glass-card p-6 border-l-4 border-cyan-500 edu-card">
+                        <h4 class="font-bold text-base mb-1" style="color:var(--tx1)">Big Data Analytical Techniques</h4>
+                        <p class="text-sm" style="color:var(--tx2)">IBA Karachi · Sep 2025 – Dec 2025</p>
                     </div>
-                    <div class="glass-card p-6 border-l-4 border-cyan-500">
-                        <h4 class="font-bold">ACCP Prime 2.0 - Software Engineering (Diploma)</h4>
-                        <p class="text-sm text-slate-400">Aptech Garden Karachi 2021 - 2023</p>
+                    <div class="glass-card p-6 border-l-4 border-cyan-500 edu-card">
+                        <h4 class="font-bold text-base mb-1" style="color:var(--tx1)">ACCP Prime 2.0 – Software Engineering</h4>
+                        <p class="text-sm" style="color:var(--tx2)">Aptech Garden, Karachi · 2021 – 2023</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- ── PROJECTS ── -->
     <section id="projects" class="py-12 px-3 max-w-7xl mx-auto">
-        <h2 class="text-4xl font-bold mb-16 text-center">Featured <span class="text-gradient">Projects</span></h2>
-        <div class="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto px-6">
-            <div class="glass-card p-8 group flex flex-col items-center text-center relative overflow-hidden">
-                <div
-                    class="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/10 blur-3xl group-hover:bg-indigo-500/20 transition-all duration-500">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl font-bold mb-3" style="color:var(--tx1)">Featured <span class="text-gradient">Projects</span></h2>
+            <div class="h-1 w-20 bg-gradient-to-r from-indigo-500 to-cyan-500 mx-auto rounded-full mb-3"></div>
+            <p class="text-base sec-sub" style="color:var(--tx3)">Production deployments and active development</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto px-4">
+
+            <!-- FCS Devon -->
+            <div class="glass-card p-8 group flex flex-col items-center text-center relative overflow-hidden reveal delay-1">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/10 blur-3xl group-hover:bg-indigo-500/25 transition-all duration-500"></div>
+                <div class="w-16 h-16 bg-indigo-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500">
+                    <i class="fas fa-car text-2xl text-indigo-400"></i>
                 </div>
-
-                <div
-                    class="w-16 h-16 bg-indigo-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 shadow-lg shadow-indigo-500/10">
-                    <i class="fas fa-rocket text-2xl text-indigo-400"></i>
-                </div>
-
-                <h3 class="text-2xl font-bold mb-3 tracking-tight text-white">FCS DEVON U.K.</h3>
-
-                <div class="flex gap-1 mb-4 text-amber-400 text-xs">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star-half-alt"></i>
-                    <span class="text-slate-500 ml-2 font-semibold">4.8</span>
-                </div>
-
-                <p class="text-sm leading-relaxed opacity-70 mb-6 min-h-[60px]">
-                    A high-performance full-stack PHP application featuring seamless real-time data handling and robust
-                    database connectivity.
+                <h3 class="text-xl font-bold mb-2 tracking-tight" style="color:var(--tx1)">FCS Devon U.K.</h3>
+                <p class="text-xs font-bold uppercase tracking-widest mb-4 text-indigo-400">International Client · Live</p>
+                <p class="text-sm leading-relaxed mb-6 flex-1 proj-desc" style="color:var(--tx2)">
+                    Full-stack vehicle service management platform for a UK-based client. Handles job cards, customer records, and service history in real time.
                 </p>
-
-                <div class="flex flex-wrap justify-center gap-2 mb-8">
-                    <span
-                        class="text-[10px] uppercase font-black px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wider">PHP</span>
-                    <span
-                        class="text-[10px] uppercase font-black px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wider">MySQL</span>
+                <div class="flex flex-wrap justify-center gap-2 mb-6">
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">PHP</span>
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">MySQL</span>
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">AJAX</span>
                 </div>
-
                 <a href="https://fullcarservice.co.uk/" target="_blank"
-                    class="mt-auto w-full py-3 bg-gradient-to-r from-indigo-600 to-indigo-500 rounded-xl text-xs font-bold uppercase tracking-widest text-white shadow-lg shadow-indigo-600/20 hover:shadow-indigo-600/40 hover:-translate-y-1 transition-all duration-300">
-                    Live Preview <i class="fas fa-external-link-alt ml-2"></i>
+                   class="mt-auto w-full py-3 bg-gradient-to-r from-indigo-600 to-indigo-500 rounded-xl text-sm font-bold uppercase tracking-wide text-white hover:shadow-lg hover:shadow-indigo-600/30 hover:-translate-y-1 transition-all duration-300">
+                    Live Preview <i class="fas fa-external-link-alt ml-2 text-xs"></i>
                 </a>
             </div>
 
-            <div class="glass-card p-8 group flex flex-col items-center text-center relative overflow-hidden">
-                <div
-                    class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/10 blur-3xl group-hover:bg-cyan-500/20 transition-all duration-500">
-                </div>
-
-                <div
-                    class="w-16 h-16 bg-cyan-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 shadow-lg shadow-cyan-500/10">
-                    <i class="fas fa-people-group text-2xl text-cyan-400"></i>
-                </div>
-
-                <h3 class="text-2xl font-bold mb-3 tracking-tight text-white">Kutchi Soomra Jamat</h3>
-
-                <div class="flex gap-1 mb-4 text-amber-400 text-xs">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <span class="text-slate-500 ml-2 font-semibold">5.0</span>
-                </div>
-
-                <p class="text-sm leading-relaxed opacity-70 mb-6 min-h-[60px]">
-                    Kutchi Soomra Jamat Community Website with Zakat Calculator and all details as per the community
-                    guidelines.
-                </p>
-
-                <div class="flex flex-wrap justify-center gap-2 mb-8">
-                    <span
-                        class="text-[10px] uppercase font-black px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wider">CSS3</span>
-                    <span
-                        class="text-[10px] uppercase font-black px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wider">Landing
-                        Page</span>
-                    <span
-                        class="text-[10px] uppercase font-black px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wider">Responsive
-                        UI</span>
-                </div>
-
-                <a href="https://ksjpk.org/"
-                    class="mt-auto w-full py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 rounded-xl text-xs font-bold uppercase tracking-widest text-white shadow-lg shadow-cyan-600/20 hover:shadow-cyan-600/40 hover:-translate-y-1 transition-all duration-300">
-                    Live Preview <i class="fas fa-external-link-alt ml-2"></i>
-                </a>
-            </div>
-
-            <div class="glass-card p-8 group flex flex-col items-center text-center relative overflow-hidden">
-                <div
-                    class="absolute -top-10 -right-10 w-32 h-32 bg-purple-500/10 blur-3xl group-hover:bg-purple-500/20 transition-all duration-500">
-                </div>
-
-                <div
-                    class="w-16 h-16 bg-purple-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 shadow-lg shadow-purple-500/10">
+            <!-- Barakah Dental -->
+            <div class="glass-card p-8 group flex flex-col items-center text-center relative overflow-hidden reveal delay-2">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-purple-500/10 blur-3xl group-hover:bg-purple-500/25 transition-all duration-500"></div>
+                <div class="w-16 h-16 bg-purple-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500">
                     <i class="fas fa-tooth text-2xl text-purple-400"></i>
                 </div>
-
-                <h3 class="text-2xl font-bold mb-3 tracking-tight text-white">Barakah Dental Supplies</h3>
-
-                <div class="flex gap-1 mb-4 text-amber-400 text-xs">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star-half-alt"></i>
-                    <span class="text-slate-500 ml-2 font-semibold">4.7</span>
-                </div>
-
-                <p class="text-sm leading-relaxed opacity-70 mb-6 min-h-[60px]">
-                    Advanced interactive web portal utilizing Laravel stack and techniques for shopping and managing
-                    Inventory.
+                <h3 class="text-xl font-bold mb-2 tracking-tight" style="color:var(--tx1)">Barakah Dental Supplies</h3>
+                <p class="text-xs font-bold uppercase tracking-widest mb-4 text-purple-400">E-Commerce · Live</p>
+                <p class="text-sm leading-relaxed mb-6 flex-1 proj-desc" style="color:var(--tx2)">
+                    Full-featured Laravel e-commerce portal for a dental supplies business with real-time inventory management and role-based order workflows.
                 </p>
-
-                <div class="flex flex-wrap justify-center gap-2 mb-8">
-                    <span
-                        class="text-[10px] uppercase font-black px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wider">Laravel</span>
-                    <span
-                        class="text-[10px] uppercase font-black px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wider">E-commerce</span>
+                <div class="flex flex-wrap justify-center gap-2 mb-6">
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">Laravel</span>
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">MySQL</span>
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">E-Commerce</span>
                 </div>
-
-                <a style="pointer-events: none;" href="#"
-                    class="mt-auto w-full py-3 bg-gradient-to-r from-purple-600 to-purple-500 rounded-xl text-xs font-bold uppercase tracking-widest text-white shadow-lg shadow-purple-600/20 hover:shadow-purple-600/40 hover:-translate-y-1 transition-all duration-300">
-                    Coming Soon <i class="fas fa-database ml-2"></i>
+                <a href="https://www.barakahdentals.com/" target="_blank"
+                   class="mt-auto w-full py-3 bg-gradient-to-r from-purple-600 to-purple-500 rounded-xl text-sm font-bold uppercase tracking-wide text-white hover:shadow-lg hover:shadow-purple-600/30 hover:-translate-y-1 transition-all duration-300">
+                    Live Preview <i class="fas fa-external-link-alt ml-2 text-xs"></i>
                 </a>
             </div>
+
+            <!-- Kutchi Soomra -->
+            <div class="glass-card p-8 group flex flex-col items-center text-center relative overflow-hidden reveal delay-3">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/10 blur-3xl group-hover:bg-cyan-500/25 transition-all duration-500"></div>
+                <div class="w-16 h-16 bg-cyan-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500">
+                    <i class="fas fa-people-group text-2xl text-cyan-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 tracking-tight" style="color:var(--tx1)">Kutchi Soomra Jamat</h3>
+                <p class="text-xs font-bold uppercase tracking-widest mb-4 text-cyan-400">Community Website · Live</p>
+                <p class="text-sm leading-relaxed mb-6 flex-1 proj-desc" style="color:var(--tx2)">
+                    Community website with responsive UI, Zakat calculator, and full content management aligned with community guidelines.
+                </p>
+                <div class="flex flex-wrap justify-center gap-2 mb-6">
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">HTML/CSS</span>
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">JavaScript</span>
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">Responsive</span>
+                </div>
+                <a href="https://ksjpk.org/" target="_blank"
+                   class="mt-auto w-full py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 rounded-xl text-sm font-bold uppercase tracking-wide text-white hover:shadow-lg hover:shadow-cyan-600/30 hover:-translate-y-1 transition-all duration-300">
+                    Live Preview <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Medi App -->
+            <div class="glass-card p-8 group flex flex-col items-center text-center relative overflow-hidden reveal delay-1">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/10 blur-3xl group-hover:bg-emerald-500/25 transition-all duration-500"></div>
+                <div class="w-16 h-16 bg-emerald-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500">
+                    <i class="fas fa-stethoscope text-2xl text-emerald-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 tracking-tight" style="color:var(--tx1)">Medi App</h3>
+                <p class="text-xs font-bold uppercase tracking-widest mb-4 text-emerald-400">Android Healthcare App</p>
+                <p class="text-sm leading-relaxed mb-6 flex-1 proj-desc" style="color:var(--tx2)">
+                    Android healthcare application with a Node.js + PostgreSQL backend. Features a 3-role system (Patient, Doctor, Admin) with appointment booking and real-time notifications.
+                </p>
+                <div class="flex flex-wrap justify-center gap-2 mb-6">
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">Java</span>
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">Node.js</span>
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">PostgreSQL</span>
+                </div>
+                <div class="mt-auto w-full py-3 bg-gradient-to-r from-emerald-800/60 to-emerald-700/60 rounded-xl text-sm font-bold uppercase tracking-wide text-emerald-300 opacity-60 cursor-not-allowed text-center">
+                    University Project <i class="fas fa-university ml-2 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- FYP Crime Detection -->
+            <div class="glass-card p-8 group flex flex-col items-center text-center relative overflow-hidden reveal delay-2">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-rose-500/10 blur-3xl group-hover:bg-rose-500/25 transition-all duration-500"></div>
+                <span class="fyp-badge text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 inline-block">
+                    🔬 Final Year Project · In Progress
+                </span>
+                <div class="w-16 h-16 bg-rose-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500">
+                    <i class="fas fa-video text-2xl text-rose-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 tracking-tight" style="color:var(--tx1)">Crime Detection System</h3>
+                <p class="text-xs font-bold uppercase tracking-widest mb-4 text-rose-400">Real-Time Video · Deep Learning</p>
+                <p class="text-sm leading-relaxed mb-6 flex-1 proj-desc" style="color:var(--tx2)">
+                    Real-time video surveillance system detecting criminal activity in live streams using fine-tuned YOLOv8. Includes an alert pipeline and web dashboard for incident management.
+                </p>
+                <div class="flex flex-wrap justify-center gap-2 mb-6">
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">Python</span>
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">YOLOv8</span>
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">OpenCV</span>
+                    <span class="tag-pill text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full tracking-wide" style="color:var(--tx2)">Deep Learning</span>
+                </div>
+                <div class="wip-btn mt-auto w-full py-3 border rounded-xl text-sm font-bold uppercase tracking-wide text-center transition"
+                     style="border-color:rgba(99,102,241,0.4);color:var(--primary)">
+                    In Development · 2027 <i class="fas fa-code-branch ml-2 text-xs"></i>
+                </div>
+            </div>
+
         </div>
     </section>
 
+    <!-- ── CERTIFICATIONS ── -->
     <section id="certifications" class="py-20 px-6 relative overflow-hidden">
-        <div class="max-w-4xl mx-auto text-center mb-16">
-            <h2 class="text-4xl font-bold mb-16 text-center">Professional <span
-                    class="text-gradient">Certifications</span></h2>
+        <div class="max-w-4xl mx-auto text-center mb-16 reveal">
+            <h2 class="text-4xl font-bold mb-3" style="color:var(--tx1)">Professional <span class="text-gradient">Certifications</span></h2>
             <div class="h-1 w-20 bg-gradient-to-r from-indigo-500 to-cyan-500 mx-auto rounded-full"></div>
         </div>
 
-        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-            <div class="group relative">
-                <div
-                    class="absolute -inset-0.5 bg-gradient-to-r from-blue-500 via-red-500 to-yellow-500 rounded-[24px] blur opacity-10 group-hover:opacity-60 transition duration-500">
-                </div>
-                <div
-                    class="glass-card relative p-8 h-full bg-slate-900/60 border border-white/10 rounded-[22px] flex flex-col items-center text-center transition-all duration-500 group-hover:-translate-y-3">
-                    <div
-                        class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-6 shadow-xl border border-white/5 group-hover:border-blue-500/50 transition-colors">
+            <div class="group relative reveal delay-1">
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-500 via-red-500 to-yellow-500 rounded-[24px] blur opacity-10 group-hover:opacity-60 transition duration-500"></div>
+                <div class="cert-inner glass-card relative p-8 h-full border rounded-[22px] flex flex-col items-center text-center transition-all duration-500 group-hover:-translate-y-3"
+                     style="background:var(--card-deep);border-color:var(--card-border)">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 border transition-colors"
+                         style="background:rgba(255,255,255,0.04);border-color:var(--card-border)">
                         <i class="fab fa-google text-3xl text-blue-400"></i>
                     </div>
-                    <h4 class="text-white font-bold text-lg mb-2">AI Essentials </h4>
-                    <p class="text-indigo-400 text-[10px] font-black uppercase tracking-widest mb-4">Google x Coursera
-                    </p>
-                    <div class="mt-auto pt-4 border-t border-white/5 w-full">
-                        <span class="text-slate-500 text-[9px] uppercase font-bold tracking-tighter">Verified
-                            Credentials</span>
+                    <h4 class="cert-title font-bold text-lg mb-2" style="color:var(--tx1)">AI Essentials</h4>
+                    <p class="text-sm font-bold uppercase tracking-widest mb-4 text-blue-400">Google × Coursera</p>
+                    <div class="cert-foot mt-auto pt-4 border-t w-full" style="border-color:var(--card-border)">
+                        <span class="text-xs font-bold uppercase tracking-wide cert-foot" style="color:var(--tx3)">Verified Credential</span>
                     </div>
                 </div>
             </div>
 
-            <div class="group relative">
-                <div
-                    class="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-red-900 rounded-[24px] blur opacity-10 group-hover:opacity-60 transition duration-500">
-                </div>
-                <div
-                    class="glass-card relative p-8 h-full bg-slate-900/60 border border-white/10 rounded-[22px] flex flex-col items-center text-center transition-all duration-500 group-hover:-translate-y-3">
-                    <div
-                        class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-6 shadow-xl border border-white/5 group-hover:border-red-500/50 transition-colors">
-                        <i class="fab fa-python text-3xl text-red-500"></i>
+            <div class="group relative reveal delay-2">
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-red-900 rounded-[24px] blur opacity-10 group-hover:opacity-60 transition duration-500"></div>
+                <div class="cert-inner glass-card relative p-8 h-full border rounded-[22px] flex flex-col items-center text-center transition-all duration-500 group-hover:-translate-y-3"
+                     style="background:var(--card-deep);border-color:var(--card-border)">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 border transition-colors"
+                         style="background:rgba(255,255,255,0.04);border-color:var(--card-border)">
+                        <i class="fab fa-python text-3xl text-red-400"></i>
                     </div>
-                    <h4 class="text-white font-bold text-lg mb-2">Code in Place </h4>
-                    <p class="text-red-400 text-[10px] font-black uppercase tracking-widest mb-4">Stanford University
-                    </p>
-                    <div class="mt-auto pt-4 border-t border-white/5 w-full">
-                        <span class="text-slate-500 text-[9px] uppercase font-bold tracking-tighter">Python
-                            Programming</span>
+                    <h4 class="cert-title font-bold text-lg mb-2" style="color:var(--tx1)">Code in Place</h4>
+                    <p class="text-sm font-bold uppercase tracking-widest mb-4 text-red-400">Stanford University</p>
+                    <div class="cert-foot mt-auto pt-4 border-t w-full" style="border-color:var(--card-border)">
+                        <span class="text-xs font-bold uppercase tracking-wide cert-foot" style="color:var(--tx3)">Python Programming</span>
                     </div>
                 </div>
             </div>
 
-            <div class="group relative">
-                <div
-                    class="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-[24px] blur opacity-10 group-hover:opacity-60 transition duration-500">
-                </div>
-                <div
-                    class="glass-card relative p-8 h-full bg-slate-900/60 border border-white/10 rounded-[22px] flex flex-col items-center text-center transition-all duration-500 group-hover:-translate-y-3">
-                    <div
-                        class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-6 shadow-xl border border-white/5 group-hover:border-purple-500/50 transition-colors">
+            <div class="group relative reveal delay-3">
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-[24px] blur opacity-10 group-hover:opacity-60 transition duration-500"></div>
+                <div class="cert-inner glass-card relative p-8 h-full border rounded-[22px] flex flex-col items-center text-center transition-all duration-500 group-hover:-translate-y-3"
+                     style="background:var(--card-deep);border-color:var(--card-border)">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 border transition-colors"
+                         style="background:rgba(255,255,255,0.04);border-color:var(--card-border)">
                         <i class="fas fa-microchip text-3xl text-purple-400"></i>
                     </div>
-                    <h4 class="text-white font-bold text-lg mb-2">Machine Learning </h4>
-                    <p class="text-purple-400 text-[10px] font-black uppercase tracking-widest mb-4">Stanford University
-                        x Coursera
-                    </p>
-                    <div class="mt-auto pt-4 border-t border-white/5 w-full">
-                        <span class="text-slate-500 text-[9px] uppercase font-bold tracking-tighter">Regression &
-                            Classification </span>
+                    <h4 class="cert-title font-bold text-lg mb-2" style="color:var(--tx1)">Machine Learning</h4>
+                    <p class="text-sm font-bold uppercase tracking-widest mb-4 text-purple-400">Stanford × Coursera</p>
+                    <div class="cert-foot mt-auto pt-4 border-t w-full" style="border-color:var(--card-border)">
+                        <span class="text-xs font-bold uppercase tracking-wide cert-foot" style="color:var(--tx3)">Regression & Classification</span>
                     </div>
                 </div>
             </div>
 
-            <div class="group relative">
-                <div
-                    class="absolute -inset-0.5 bg-gradient-to-r from-emerald-400 to-cyan-500 rounded-[24px] blur opacity-10 group-hover:opacity-60 transition duration-500">
-                </div>
-                <div
-                    class="glass-card relative p-8 h-full bg-slate-900/60 border border-white/10 rounded-[22px] flex flex-col items-center text-center transition-all duration-500 group-hover:-translate-y-3">
-                    <div
-                        class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-6 shadow-xl border border-white/5 group-hover:border-emerald-500/50 transition-colors">
+            <div class="group relative reveal delay-4">
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-emerald-400 to-cyan-500 rounded-[24px] blur opacity-10 group-hover:opacity-60 transition duration-500"></div>
+                <div class="cert-inner glass-card relative p-8 h-full border rounded-[22px] flex flex-col items-center text-center transition-all duration-500 group-hover:-translate-y-3"
+                     style="background:var(--card-deep);border-color:var(--card-border)">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 border transition-colors"
+                         style="background:rgba(255,255,255,0.04);border-color:var(--card-border)">
                         <i class="fas fa-laptop-code text-3xl text-emerald-400"></i>
                     </div>
-                    <h4 class="text-white font-bold text-lg mb-2">Freelancing Course</h4>
-                    <p class="text-emerald-400 text-[10px] font-black uppercase tracking-widest mb-4">Aptech Certified
-                    </p>
-                    <div class="mt-auto pt-4 border-t border-white/5 w-full">
-                        <span class="text-slate-500 text-[9px] uppercase font-bold tracking-tighter">Marketplace
-                            Strategy</span>
+                    <h4 class="cert-title font-bold text-lg mb-2" style="color:var(--tx1)">Java & OOP</h4>
+                    <p class="text-sm font-bold uppercase tracking-widest mb-4 text-emerald-400">UPenn × Coursera</p>
+                    <div class="cert-foot mt-auto pt-4 border-t w-full" style="border-color:var(--card-border)">
+                        <span class="text-xs font-bold uppercase tracking-wide cert-foot" style="color:var(--tx3)">Object-Oriented Programming</span>
                     </div>
                 </div>
             </div>
@@ -439,94 +638,66 @@
         </div>
     </section>
 
-    <section class=" relative overflow-hidden">
-        <div class="absolute top-1/4 -left-20 w-96 h-96 bg-indigo-600/10 blur-[120px] rounded-full animate-pulse"></div>
-        <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-cyan-600/10 blur-[120px] rounded-full animate-pulse"
-            style="animation-delay: 2s;"></div>
+    <!-- ── CLIENT REVIEWS ── -->
+    <section class="py-24 px-6 relative overflow-hidden">
+        <div class="absolute top-1/4 -left-20 w-96 h-96 bg-indigo-600/10 blur-[120px] rounded-full animate-pulse pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-cyan-600/10 blur-[120px] rounded-full animate-pulse pointer-events-none" style="animation-delay:2s"></div>
 
-        <div class="max-w-6xl mx-auto relative z-10">
-            <div class="text-center mb-20">
-                <h2 class="text-4xl font-bold mb-16 text-center">Client <span class="text-gradient">Reviews</span></h2>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold mb-3" style="color:var(--tx1)">Client <span class="text-gradient">Reviews</span></h2>
                 <div class="h-1 w-20 bg-gradient-to-r from-indigo-500 to-cyan-500 mx-auto rounded-full"></div>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-16 items-start">
+            <div class="grid md:grid-cols-2 gap-12 items-start">
 
-                <div class="group relative">
-                    <div
-                        class="absolute -inset-0.5 bg-gradient-to-r from-indigo-500 to-transparent rounded-[32px] blur opacity-20 group-hover:opacity-100 transition duration-1000 group-hover:duration-200">
-                    </div>
-
-                    <div
-                        class="glass-card relative p-10 bg-slate-900/40 border border-white/10 rounded-[30px] transition-all duration-500 group-hover:-translate-y-2">
-                        <div
-                            class="absolute -top-6 left-10 w-14 h-14 bg-slate-950 border border-indigo-500/50 rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+                <div class="group relative reveal from-left">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-indigo-500 to-transparent rounded-[32px] blur opacity-20 group-hover:opacity-80 transition duration-700"></div>
+                    <div class="rev-card glass-card relative p-10 border rounded-[30px] transition-all duration-500 group-hover:-translate-y-2"
+                         style="background:var(--rev-bg);border-color:var(--card-border)">
+                        <div class="q-icon-bg absolute -top-6 left-10 w-14 h-14 border rounded-2xl flex items-center justify-center shadow-lg"
+                             style="background:var(--q-bg);border-color:rgba(99,102,241,0.4)">
                             <i class="fa fa-quote-left text-indigo-400 text-xl"></i>
                         </div>
-
-                        <p class="text-lg leading-relaxed text-slate-300 mb-10 italic font-light">
-                            "Good layout of the website. Pages as required by the site are provided. While
-                            scrolling down in a page, 'Goto Top' option should be provided. Overall good site."
+                        <p class="rev-text text-base leading-relaxed italic font-light mt-4 mb-8" style="color:var(--tx2)">
+                            "Good layout of the website. Pages as required by the site are provided. Overall good site."
                         </p>
-
-                        <div class="flex items-center gap-5">
-                            <div class="relative">
+                        <div class="flex items-center gap-4">
+                            <div class="relative flex-shrink-0">
                                 <div class="w-14 h-14 rounded-full bg-indigo-500/20 border border-indigo-500/40 p-1">
-                                    <div
-                                        class="w-full h-full rounded-full bg-gradient-to-br from-indigo-400 to-indigo-700">
-                                    </div>
+                                    <div class="w-full h-full rounded-full bg-gradient-to-br from-indigo-400 to-indigo-700"></div>
                                 </div>
-                                <div
-                                    class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 border-2 border-slate-950 rounded-full">
-                                </div>
+                                <div class="online-dot absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 border-2 rounded-full"></div>
                             </div>
                             <div>
-                                <p class="font-bold text-white tracking-wide">FCS Owner</p>
-                                <div class="flex items-center gap-2">
-                                    <span
-                                        class="text-[10px] text-indigo-400 font-black uppercase tracking-widest px-2 py-0.5 bg-indigo-500/10 rounded-md">Fiverr
-                                        UK Project</span>
-                                </div>
+                                <p class="rev-name font-bold text-base" style="color:var(--tx1)">FCS Owner</p>
+                                <span class="text-xs text-indigo-400 font-bold uppercase tracking-widest px-2 py-0.5 bg-indigo-500/10 rounded-md">Fiverr · UK Project</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="group relative md:mt-24">
-                    <div
-                        class="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-transparent rounded-[32px] blur opacity-20 group-hover:opacity-100 transition duration-1000 group-hover:duration-200">
-                    </div>
-
-                    <div
-                        class="glass-card relative p-10 bg-slate-900/40 border border-white/10 rounded-[30px] transition-all duration-500 group-hover:-translate-y-2">
-                        <div
-                            class="absolute -top-6 left-10 w-14 h-14 bg-slate-950 border border-cyan-500/50 rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(34,211,238,0.3)]">
+                <div class="group relative md:mt-24 reveal from-right">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-transparent rounded-[32px] blur opacity-20 group-hover:opacity-80 transition duration-700"></div>
+                    <div class="rev-card glass-card relative p-10 border rounded-[30px] transition-all duration-500 group-hover:-translate-y-2"
+                         style="background:var(--rev-bg);border-color:var(--card-border)">
+                        <div class="q-icon-bg absolute -top-6 left-10 w-14 h-14 border rounded-2xl flex items-center justify-center shadow-lg"
+                             style="background:var(--q-bg);border-color:rgba(34,211,238,0.4)">
                             <i class="fa fa-quote-left text-cyan-400 text-xl"></i>
                         </div>
-
-                        <p class="text-lg leading-relaxed text-slate-300 mb-10 italic font-light">
-                            "It was really a great experience working with him. He is very understanding and
-                            worked more than I expected. Created an amazing online presence and provided revisions.
-                            Highly recommend!"
+                        <p class="rev-text text-base leading-relaxed italic font-light mt-4 mb-8" style="color:var(--tx2)">
+                            "It was really a great experience working with him. Very understanding and worked more than I expected. Created an amazing online presence. Highly recommend!"
                         </p>
-
-                        <div class="flex items-center gap-5">
-                            <div class="relative">
+                        <div class="flex items-center gap-4">
+                            <div class="relative flex-shrink-0">
                                 <div class="w-14 h-14 rounded-full bg-cyan-500/20 border border-cyan-500/40 p-1">
-                                    <div class="w-full h-full rounded-full bg-gradient-to-br from-cyan-400 to-cyan-700">
-                                    </div>
+                                    <div class="w-full h-full rounded-full bg-gradient-to-br from-cyan-400 to-cyan-700"></div>
                                 </div>
-                                <div
-                                    class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 border-2 border-slate-950 rounded-full">
-                                </div>
+                                <div class="online-dot absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 border-2 rounded-full"></div>
                             </div>
                             <div>
-                                <p class="font-bold text-white tracking-wide">Project Manager</p>
-                                <div class="flex items-center gap-2">
-                                    <span
-                                        class="text-[10px] text-cyan-400 font-black uppercase tracking-widest px-2 py-0.5 bg-cyan-500/10 rounded-md">Kutchi
-                                        Soomra Jamat</span>
-                                </div>
+                                <p class="rev-name font-bold text-base" style="color:var(--tx1)">Project Manager</p>
+                                <span class="text-xs text-cyan-400 font-bold uppercase tracking-widest px-2 py-0.5 bg-cyan-500/10 rounded-md">Kutchi Soomra Jamat</span>
                             </div>
                         </div>
                     </div>
@@ -536,163 +707,181 @@
         </div>
     </section>
 
+    <!-- ── CONTACT ── -->
     <section id="contact" class="py-32 px-6 relative overflow-hidden">
-        <div class="max-w-4xl mx-auto text-center mb-16">
-            <h2 class="text-4xl font-bold mb-16 text-center">Contact <span class="text-gradient">Initiate</span></h2>
-            <p class="text-slate-400 font-light tracking-wide">Ready to collaborate on high-impact projects in software
-                development, AI, or data analytics.</p>
+        <div class="max-w-4xl mx-auto text-center mb-16 reveal">
+            <h2 class="text-4xl font-bold mb-3" style="color:var(--tx1)">Get In <span class="text-gradient">Touch</span></h2>
+            <div class="h-1 w-20 bg-gradient-to-r from-indigo-500 to-cyan-500 mx-auto rounded-full mb-4"></div>
+            <p class="text-base font-light tracking-wide sec-sub" style="color:var(--tx3)">Open to entry-level opportunities in full stack development, AI/ML, and data engineering.</p>
         </div>
 
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
 
-            <div class="group relative">
-                <div
-                    class="absolute -inset-0.5 bg-gradient-to-b from-indigo-500 to-transparent rounded-[30px] blur opacity-20 group-hover:opacity-100 transition duration-500">
-                </div>
-                <div
-                    class="glass-card relative p-8 bg-slate-900/60 border border-white/10 rounded-[28px] flex flex-col items-center text-center transition-transform duration-500 group-hover:-translate-y-3">
-                    <div
-                        class="w-16 h-16 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(99,102,241,0.2)]">
+            <div class="group relative reveal delay-1">
+                <div class="absolute -inset-0.5 bg-gradient-to-b from-indigo-500 to-transparent rounded-[30px] blur opacity-20 group-hover:opacity-80 transition duration-500"></div>
+                <div class="glass-card relative p-8 border rounded-[28px] flex flex-col items-center text-center transition-transform duration-500 group-hover:-translate-y-3"
+                     style="background:var(--card-deep);border-color:var(--card-border)">
+                    <div class="w-16 h-16 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-5">
                         <i class="fas fa-phone-alt text-indigo-400 text-2xl"></i>
                     </div>
-                    <h3 class="text-slate-500 text-xs font-black uppercase tracking-[0.2em] mb-2">Voice / WhatsApp</h3>
-                    <p class="text-white font-bold text-lg">+92 336 0223542</p>
-                    <a href="tel:+923360223542"
-                        class="mt-6 text-[10px] text-indigo-400 font-bold uppercase tracking-widest hover:text-white transition">Call
-                        Now</a>
+                    <h3 class="text-sm font-black uppercase tracking-[0.2em] mb-2" style="color:var(--tx3)">Voice / WhatsApp</h3>
+                    <p class="contact-val font-bold text-lg mb-6" style="color:var(--val-color)">+92 336 0223542</p>
+                    <a href="tel:+923360223542" class="contact-act text-sm font-bold uppercase tracking-widest transition" style="color:var(--primary)">Call Now →</a>
                 </div>
             </div>
 
-            <div class="group relative">
-                <div
-                    class="absolute -inset-0.5 bg-gradient-to-b from-cyan-500 to-transparent rounded-[30px] blur opacity-20 group-hover:opacity-100 transition duration-500">
-                </div>
-                <div
-                    class="glass-card relative p-8 bg-slate-900/60 border border-white/10 rounded-[28px] flex flex-col items-center text-center transition-transform duration-500 group-hover:-translate-y-3">
-                    <div
-                        class="w-16 h-16 bg-cyan-500/10 rounded-2xl flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(34,211,238,0.2)]">
+            <div class="group relative reveal delay-2">
+                <div class="absolute -inset-0.5 bg-gradient-to-b from-cyan-500 to-transparent rounded-[30px] blur opacity-20 group-hover:opacity-80 transition duration-500"></div>
+                <div class="glass-card relative p-8 border rounded-[28px] flex flex-col items-center text-center transition-transform duration-500 group-hover:-translate-y-3"
+                     style="background:var(--card-deep);border-color:var(--card-border)">
+                    <div class="w-16 h-16 bg-cyan-500/10 rounded-2xl flex items-center justify-center mb-5">
                         <i class="fas fa-envelope-open-text text-cyan-400 text-2xl"></i>
                     </div>
-                    <h3 class="text-slate-500 text-xs font-black uppercase tracking-[0.2em] mb-2">Digital Mail</h3>
-                    <p class="text-white font-bold text-sm break-all">muhammadsufyan7255@gmail.com</p>
-                    <a href="mailto:muhammadsufyan7255@gmail.com"
-                        class="mt-6 text-[10px] text-cyan-400 font-bold uppercase tracking-widest hover:text-white transition">Send
-                        Email</a>
+                    <h3 class="text-sm font-black uppercase tracking-[0.2em] mb-2" style="color:var(--tx3)">Email</h3>
+                    <p class="contact-val font-bold text-sm break-all mb-6" style="color:var(--val-color)">muhammadsufyan3122@gmail.com</p>
+                    <a href="mailto:muhammadsufyan3122@gmail.com" class="contact-act text-sm font-bold uppercase tracking-widest transition" style="color:var(--primary)">Send Email →</a>
                 </div>
             </div>
 
-            <div class="group relative">
-                <div
-                    class="absolute -inset-0.5 bg-gradient-to-b from-blue-600 to-transparent rounded-[30px] blur opacity-20 group-hover:opacity-100 transition duration-500">
-                </div>
-                <div
-                    class="glass-card relative p-8 bg-slate-900/60 border border-white/10 rounded-[28px] flex flex-col items-center text-center transition-transform duration-500 group-hover:-translate-y-3">
-                    <div
-                        class="w-16 h-16 bg-blue-600/10 rounded-2xl flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(37,99,235,0.2)]">
-                        <i class="fab fa-linkedin-in text-blue-500 text-2xl"></i>
+            <div class="group relative reveal delay-3">
+                <div class="absolute -inset-0.5 bg-gradient-to-b from-blue-600 to-transparent rounded-[30px] blur opacity-20 group-hover:opacity-80 transition duration-500"></div>
+                <div class="glass-card relative p-8 border rounded-[28px] flex flex-col items-center text-center transition-transform duration-500 group-hover:-translate-y-3"
+                     style="background:var(--card-deep);border-color:var(--card-border)">
+                    <div class="w-16 h-16 bg-blue-600/10 rounded-2xl flex items-center justify-center mb-5">
+                        <i class="fab fa-linkedin-in text-blue-400 text-2xl"></i>
                     </div>
-                    <h3 class="text-slate-500 text-xs font-black uppercase tracking-[0.2em] mb-2">Professional Network
-                    </h3>
-                    <p class="text-white font-bold text-lg">LinkedIn</p>
-                    <a href="https://www.linkedin.com/in/muhammadsufyan-fullstackwebdeveloper" target="_blank"
-                        class="mt-6 text-[10px] text-blue-500 font-bold uppercase tracking-widest hover:text-white transition">Connect</a>
+                    <h3 class="text-sm font-black uppercase tracking-[0.2em] mb-2" style="color:var(--tx3)">Professional Network</h3>
+                    <p class="contact-val font-bold text-lg mb-6" style="color:var(--val-color)">LinkedIn</p>
+                    <a href="https://www.linkedin.com/in/muhammad-sufyan" target="_blank" class="contact-act text-sm font-bold uppercase tracking-widest transition" style="color:var(--primary)">Connect →</a>
                 </div>
             </div>
 
         </div>
 
-        <div class="mt-20 flex flex-col items-center opacity-50">
-            <div class="flex items-center gap-2 text-xs font-bold tracking-[0.3em] uppercase">
-                <i class="fas fa-map-marker-alt text-indigo-500"></i>
-                <span>Karachi, Sindh, Pakistan</span>
+        <div class="mt-16 flex flex-col items-center reveal" style="opacity:0.6">
+            <div class="flex items-center gap-2 text-sm font-bold tracking-[0.2em] uppercase" style="color:var(--tx3)">
+                <i class="fas fa-map-marker-alt" style="color:var(--primary)"></i>
+                Karachi, Sindh, Pakistan
             </div>
-            <div class="w-px h-12 bg-gradient-to-b from-indigo-500 to-transparent mt-4"></div>
+            <div class="w-px h-12 mt-4" style="background:linear-gradient(to bottom,var(--primary),transparent)"></div>
         </div>
     </section>
 
-    <button id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-        class="fixed bottom-10 right-10 w-12 h-12 glass-card flex items-center justify-center opacity-0 transition-opacity duration-300">
+    <!-- ── SCROLL TO TOP ── -->
+    <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        class="fixed bottom-10 right-10 w-12 h-12 flex items-center justify-center rounded-full z-40 text-white"
+        style="background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 4px 18px rgba(99,102,241,0.4)"
+        aria-label="Back to top">
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <footer class="relative py-20 px-6 overflow-hidden border-t border-white/5 bg-slate-950/50">
-        <div
-            class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-50">
-        </div>
+    <!-- ── FOOTER ── -->
+    <footer class="relative py-20 px-6 overflow-hidden border-t ft-border" style="background:var(--footer-bg);border-color:var(--footer-border)">
+        <div class="ft-line absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px opacity-40"
+             style="background:linear-gradient(to right,transparent,var(--primary),transparent)"></div>
 
         <div class="max-w-6xl mx-auto flex flex-col items-center">
 
-            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-                class="group relative mb-12 flex flex-col items-center">
-                <div
-                    class="absolute -inset-4 bg-indigo-500/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500">
-                </div>
-                <div
-                    class="relative w-14 h-14 glass-card flex items-center justify-center rounded-full border border-white/10 group-hover:border-indigo-500/50 transition-all duration-500">
+            <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="group relative mb-12 flex flex-col items-center">
+                <div class="absolute -inset-4 bg-indigo-500/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                <div class="relative w-14 h-14 glass-card flex items-center justify-center rounded-full group-hover:border-indigo-500/50 transition-all duration-500">
                     <i class="fas fa-chevron-up text-indigo-400 group-hover:animate-bounce"></i>
                 </div>
-                <span
-                    class="mt-4 text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 group-hover:text-indigo-400 transition">Return
-                    to Orbit</span>
+                <span class="mt-3 text-xs font-black uppercase tracking-[0.3em] transition" style="color:var(--tx3)">Back to Top</span>
             </button>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 w-full gap-8 items-center pt-10 border-t border-white/5">
+            <div class="grid grid-cols-1 md:grid-cols-3 w-full gap-8 items-center pt-10 border-t ft-border" style="border-color:var(--footer-border)">
 
                 <div class="text-center md:text-left order-2 md:order-1">
-                    <p class="text-white font-bold tracking-tighter text-lg">Muhammad <span
-                            class="text-gradient">Sufyan</span></p>
-                    <p class="text-[10px] text-slate-500 uppercase tracking-widest mt-1">Full Stack Developer & AI
-                        Student</p>
+                    <p class="ft-name font-bold tracking-tight text-lg" style="color:var(--tx1)">Muhammad <span class="text-gradient">Sufyan</span></p>
+                    <p class="ft-role text-xs uppercase tracking-widest mt-1" style="color:var(--tx3)">Full Stack Developer & AI/ML Practitioner</p>
                 </div>
 
                 <div class="flex justify-center order-1 md:order-2">
-                    <div
-                        class="w-16 h-16 glass-card rounded-2xl flex items-center justify-center rotate-45 group hover:rotate-[225deg] transition-all duration-700 border-indigo-500/30">
-                        <span
-                            class="text-2xl font-black text-gradient -rotate-45 group-hover:-rotate-[225deg] transition-all duration-700">MS</span>
+                    <div class="w-16 h-16 glass-card rounded-2xl flex items-center justify-center rotate-45 hover:rotate-[225deg] transition-all duration-700 cursor-pointer"
+                         onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                        <span class="text-2xl font-black text-gradient -rotate-45">MS</span>
                     </div>
                 </div>
 
                 <div class="flex justify-center md:justify-end gap-6 order-3">
-                    <a href="https://www.linkedin.com/in/muhammadsufyan-fullstackwebdeveloper" target="_blank"
-                        class="text-slate-500 hover:text-indigo-400 transition-all text-xl">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="#" target="_blank" class="text-slate-500 hover:text-cyan-400 transition-all text-xl">
-                        <i class="fas fa-globe"></i>
-                    </a>
-                    <a href="mailto:muhammadsufyan7255@gmail.com"
-                        class="text-slate-500 hover:text-white transition-all text-xl">
-                        <i class="fas fa-envelope"></i>
-                    </a>
+                    <a href="https://www.linkedin.com/in/muhammad-sufyan" target="_blank" class="ft-icon text-xl transition-all hover:-translate-y-1" style="color:var(--tx3)"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://developwithsufyan.github.io/portfolio/" target="_blank" class="ft-icon text-xl transition-all hover:-translate-y-1" style="color:var(--tx3)"><i class="fas fa-globe"></i></a>
+                    <a href="mailto:muhammadsufyan3122@gmail.com" class="ft-icon text-xl transition-all hover:-translate-y-1" style="color:var(--tx3)"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
 
             <div class="mt-16 text-center">
-                <p class="text-[9px] text-slate-600 font-bold uppercase tracking-[0.4em] mb-2">
-                    © 2025 All Rights Reserved
-                </p>
-                <p class="text-[10px] text-slate-500 italic">
-                    Designed with <span class="text-rose-500 animate-pulse">❤</span> for the future of tech.
-                </p>
+                <p class="ft-copy text-xs font-bold uppercase tracking-[0.3em] mb-2" style="color:var(--tx3)">© 2026 All Rights Reserved</p>
+                <p class="text-xs italic" style="color:var(--tx3)">Designed with <span class="text-rose-500 animate-pulse">❤</span> for the future of tech.</p>
             </div>
         </div>
     </footer>
 
     <script>
+        /* ── THEME ── */
         function toggleTheme() {
-            const body = document.body;
+            document.body.classList.toggle('light-theme');
             const icon = document.getElementById('theme-icon');
-            body.classList.toggle('light-theme');
             icon.classList.toggle('fa-moon');
             icon.classList.toggle('fa-sun');
         }
 
-        window.onscroll = function () {
-            const btn = document.getElementById('scrollTop');
-            btn.style.opacity = (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) ? "1" : "0";
-        };
+        /* ── MOBILE MENU ── */
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('open');
+        }
+        function closeMob() {
+            document.getElementById('mobile-menu').classList.remove('open');
+        }
+
+        /* ── SCROLL TO TOP ── */
+        window.addEventListener('scroll', () => {
+            document.getElementById('scrollTop')
+                .classList.toggle('show', window.scrollY > 450);
+        });
+
+        /* ── SCROLL REVEAL ── */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    revealObserver.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* Hero elements visible immediately */
+        setTimeout(() => {
+            document.querySelectorAll('.hero .reveal, section:first-of-type .reveal').forEach(el => {
+                el.classList.add('visible');
+            });
+        }, 100);
+
+        /* ── TYPING ANIMATION ── */
+        const phrases = [
+            'Full Stack Developer & AI/ML Practitioner.',
+            'Building production web apps for real clients.',
+            'Exploring deep learning with YOLOv8 & OpenCV.',
+            'BS Computer Science @ SMIU · Karachi, Pakistan.'
+        ];
+        let pi = 0, ci = 0, deleting = false;
+        const typedEl = document.getElementById('typed-text');
+
+        function typeLoop() {
+            const current = phrases[pi];
+            if (!deleting) {
+                typedEl.textContent = current.slice(0, ++ci);
+                if (ci === current.length) { deleting = true; setTimeout(typeLoop, 2000); return; }
+            } else {
+                typedEl.textContent = current.slice(0, --ci);
+                if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+            }
+            setTimeout(typeLoop, deleting ? 26 : 50);
+        }
+        typeLoop();
     </script>
 </body>
-
 </html>
